@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": [
+      "WebSearch",
+      "Bash(flutter create *)",
+      "Bash(cd /Users/abbas/Desktop && flutter create mai --org com.mesbaholhuda.mai --platforms ios,android 2>&1)",
+      "Read(//Users/abbas/Desktop/**)",
+      "Bash(mv /Users/abbas/Desktop/mai/* /Users/abbas/Desktop/MAI/)",
+      "Bash(mv /Users/abbas/Desktop/mai/.idea /Users/abbas/Desktop/MAI/)",
+      "Bash(mkdir -p /Users/abbas/Desktop/MAI/lib/config/routes /Users/abbas/Desktop/MAI/lib/config/theme /Users/abbas/Desktop/MAI/lib/core/constants /Users/abbas/Desktop/MAI/lib/core/errors /Users/abbas/Desktop/MAI/lib/core/extensions /Users/abbas/Desktop/MAI/lib/core/services /Users/abbas/Desktop/MAI/lib/core/usecases /Users/abbas/Desktop/MAI/lib/core/widgets /Users/abbas/Desktop/MAI/lib/features/home/data/datasources /Users/abbas/Desktop/MAI/lib/features/home/data/models /Users/abbas/Desktop/MAI/lib/features/home/data/repositories /Users/abbas/Desktop/MAI/lib/features/home/domain/entities /Users/abbas/Desktop/MAI/lib/features/home/domain/repositories /Users/abbas/Desktop/MAI/lib/features/home/domain/usecases /Users/abbas/Desktop/MAI/lib/features/home/presentation/cubit /Users/abbas/Desktop/MAI/lib/features/home/presentation/pages /Users/abbas/Desktop/MAI/lib/features/home/presentation/widgets /Users/abbas/Desktop/MAI/lib/features/notifications/data/datasources /Users/abbas/Desktop/MAI/lib/features/notifications/domain/repositories /Users/abbas/Desktop/MAI/lib/features/notifications/presentation/cubit /Users/abbas/Desktop/MAI/test/core /Users/abbas/Desktop/MAI/test/features/home /Users/abbas/Desktop/MAI/docs /Users/abbas/Desktop/MAI/.vscode /Users/abbas/Desktop/MAI/.github)",
+      "Bash(flutter pub *)",
+      "Bash(flutter analyze *)",
+      "Bash(dart run *)",
+      "Bash(git init *)",
+      "Bash(git add *)",
+      "Bash(git commit -m ' *)"
+    ],
+    "additionalDirectories": [
+      "/Users/abbas/Desktop/MAI"
+    ]
+  }
+}

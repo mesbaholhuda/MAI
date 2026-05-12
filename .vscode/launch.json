@@ -1,0 +1,20 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "MAI (debug)",
+      "request": "launch",
+      "type": "dart",
+      "args": [
+        "--dart-define=SENTRY_DSN=${env:SENTRY_DSN}",
+        "--dart-define=ONESIGNAL_APP_ID=${env:ONESIGNAL_APP_ID}"
+      ]
+    },
+    {
+      "name": "MAI (profile)",
+      "request": "launch",
+      "type": "dart",
+      "flutterMode": "profile"
+    }
+  ]
+}
