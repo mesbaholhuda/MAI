@@ -2,37 +2,45 @@
 
 ## Decision Record
 
-**Sentry + OneSignal** were chosen over Firebase at launch to keep the privacy story clean. Firebase Crashlytics and FCM require disclosing data collection tied to Google's infrastructure. Sentry and OneSignal have a smaller, more transparent data footprint.
+**Firebase** (Crashlytics + FCM + Firestore) is used for crash reporting, push notifications, and database. Firebase is a Google service and requires disclosing data collection on both the App Store and Google Play. The app **cannot claim "no data collection"**.
 
-Firebase Firestore will be added later for the database. Privacy disclosures must be updated at that point.
+## What Firebase Collects
 
-## What Each SDK Collects
+### Firebase Crashlytics (crash reporting)
+- Crash data, stack traces, device OS/version, app version, app instance ID
+- No PII collected by default, but stack traces may inadvertently capture it if sensitive data is logged
 
-### Sentry (crash reporting)
-- Crash data, stack traces, device OS/version, app version
-- No PII collected by default
-- Data processed by Sentry, Inc. (US) — covered by SCCs for GDPR
+### Firebase Cloud Messaging (push notifications)
+- FCM registration token, device type, app version
+- Notification delivery metadata
 
-### OneSignal (push notifications)
-- Push token, device type, app version
-- No message content stored server-side beyond delivery
-- Data processed by OneSignal, Inc. (US)
+### Firebase Firestore (database — when added)
+- Any data your app writes to the database
+- Update this section when Firestore is integrated
 
 ## Required Privacy Disclosures
 
 ### App Store (Apple)
 In App Store Connect → App Privacy:
-- **Crash Data** → Crash Data → Used for App Functionality → Not linked to user
-- **Device ID** → Device ID → Used for App Functionality → Not linked to user (OneSignal push token)
+- **Crash Data** → Used for App Functionality → Not linked to user
+- **Device ID** → Used for App Functionality → Not linked to user (FCM token)
+- Update when Firestore is added based on what data is stored
 
 ### Google Play (Android)
 In Play Console → Data Safety:
 - **App info and performance** → Crash logs → Collected, not shared, not linked to user
-- **Device or other IDs** → Device or other IDs → Collected, not shared, not linked to user
+- **Device or other IDs** → Collected, not shared, not linked to user
+- Update when Firestore is added based on what data is stored
 
-## Updating This Document
+## Firebase Setup
 
-When Firebase is added:
-1. Add Firebase's data collection to both store disclosures above
-2. Update this document with what Firestore collects
-3. Review whether "no data collection" claim needs to be revised in marketing copy
+Each developer needs the Firebase config files (gitignored — never commit these):
+- `android/app/google-services.json`
+- `ios/Runner/GoogleService-Info.plist`
+
+Generate via FlutterFire CLI:
+```bash
+dart pub global activate flutterfire_cli
+flutterfire configure --project=<your-firebase-project-id>
+```
+This generates `lib/firebase_options.dart` automatically.

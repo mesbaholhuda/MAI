@@ -1,10 +1,11 @@
-import 'package:onesignal_flutter/onesignal_flutter.dart';
-import '../../config/app_config.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
 
-// ignore: avoid_classes_with_only_static_members
 abstract final class PushNotificationService {
   static Future<void> initialize() async {
-    OneSignal.initialize(AppConfig.oneSignalAppId);
-    await OneSignal.Notifications.requestPermission(true);
+    await FirebaseMessaging.instance.requestPermission();
+    FirebaseMessaging.onBackgroundMessage(_backgroundHandler);
   }
 }
+
+@pragma('vm:entry-point')
+Future<void> _backgroundHandler(RemoteMessage message) async {}

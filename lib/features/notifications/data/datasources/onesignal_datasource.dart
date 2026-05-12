@@ -4,7 +4,7 @@ abstract interface class NotificationDataSource {
   Future<void> initialize();
 }
 
-class OneSignalDataSource implements NotificationDataSource {
+class FcmDataSource implements NotificationDataSource {
   @override
   Future<void> initialize() => PushNotificationService.initialize();
 }

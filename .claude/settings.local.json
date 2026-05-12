@@ -13,10 +13,20 @@
       "Bash(dart run *)",
       "Bash(git init *)",
       "Bash(git add *)",
-      "Bash(git commit -m ' *)"
+      "Bash(git commit -m ' *)",
+      "Bash(ls /Users/abbas/.claude/skills/ 2>/dev/null || echo \"no skills dir\")",
+      "Read(//Users/abbas/.claude/**)",
+      "Bash(mkdir -p /Users/abbas/.claude/skills)",
+      "Bash(gh auth *)",
+      "Bash(gh repo *)",
+      "Bash(git checkout *)",
+      "Bash(git push *)",
+      "Bash(gh api *)",
+      "Bash(git remote *)"
     ],
     "additionalDirectories": [
-      "/Users/abbas/Desktop/MAI"
+      "/Users/abbas/Desktop/MAI",
+      "/Users/abbas/.claude"
     ]
   }
 }

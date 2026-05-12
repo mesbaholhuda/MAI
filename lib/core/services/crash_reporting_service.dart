@@ -1,14 +1,12 @@
-import 'package:sentry_flutter/sentry_flutter.dart';
+import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 
 abstract final class CrashReportingService {
   static Future<void> captureException(
     Object exception, {
     StackTrace? stackTrace,
-  }) async {
-    await Sentry.captureException(exception, stackTrace: stackTrace);
-  }
+  }) =>
+      FirebaseCrashlytics.instance.recordError(exception, stackTrace);
 
-  static void addBreadcrumb(String message) {
-    Sentry.addBreadcrumb(Breadcrumb(message: message));
-  }
+  static void addBreadcrumb(String message) =>
+      FirebaseCrashlytics.instance.log(message);
 }
